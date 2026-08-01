@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/TaskManagerApi.Api/">
+    <Project Path="TaskManagerApi.Api/TaskManagerApi.api.csproj" />
+  </Folder>
+  <Folder Name="/TaskManagerApi.Tests/">
+    <Project Path="TaskManagerApi.Tests/TaskManagerApi.Tests.csproj" />
+  </Folder>
+</Solution>
