@@ -10,10 +10,12 @@ namespace CinemaBookingApi.Services
     public class MovieService : IMovieService
     {
         private readonly IMovieRepository _movieRepository;
+        private readonly IShowTimeRepository _showTimeRepository;
 
-        public MovieService(IMovieRepository movieRepository)
+        public MovieService(IMovieRepository movieRepository, IShowTimeRepository showTimeRepository)
         {
             _movieRepository = movieRepository;
+            _showTimeRepository = showTimeRepository;
         }
 
         public async Task<MovieDtoV2> CreateAsync(CreateMovieRequest request)
@@ -103,6 +105,14 @@ namespace CinemaBookingApi.Services
             if (movie == null)
             {
                 throw new MovieNotFoundException(id);
+            }
+
+            var allShowTimes = await _showTimeRepository.GetAllAsync();
+            bool hasActiveShowTimes = allShowTimes.Any(s => s.MovieId == id);
+
+            if (hasActiveShowTimes)
+            {
+                throw new InvalidBookingException($"Cannot delete movie '{movie.Name}' because it has active showtimes.");
             }
 
             return await _movieRepository.DeleteAsync(id);

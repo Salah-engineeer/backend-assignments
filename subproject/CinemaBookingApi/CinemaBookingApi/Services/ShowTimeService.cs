@@ -30,6 +30,11 @@ namespace CinemaBookingApi.Services
                 throw new MovieNotFoundException(request.MovieId);
             }
 
+            if (!movie.AvailableInCinema)
+            {
+                throw new InvalidBookingException($"Movie '{movie.Name}' is not currently available in cinema.");
+            }
+
             var auditorium = await _auditoriumRepository.GetByIdAsync(request.AuditoriumId);
             if (auditorium == null)
             {
@@ -102,6 +107,11 @@ namespace CinemaBookingApi.Services
             if (movie == null)
             {
                 throw new MovieNotFoundException(request.MovieId);
+            }
+
+            if (!movie.AvailableInCinema)
+            {
+                throw new InvalidBookingException($"Movie '{movie.Name}' is not currently available in cinema.");
             }
 
             var auditorium = await _auditoriumRepository.GetByIdAsync(request.AuditoriumId);
